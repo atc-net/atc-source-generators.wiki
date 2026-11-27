@@ -746,7 +746,7 @@ Or in your `.csproj`:
 </ItemGroup>
 ```
 
-**Note:** The attributes are generated into your project by the package; there is no separate attributes package. When several of your projects use the generators and reference each other, suppress the expected CS0436 warning: `<NoWarn>$(NoWarn);CS0436</NoWarn>`
+**Note:** The attributes are generated into your project by the package; there is no separate attributes package. Versions after 0.1.67 generate them as `internal` types, so projects that reference each other don't report CS0436; with 0.1.67 or earlier, suppress it: `<NoWarn>$(NoWarn);CS0436</NoWarn>`
 
 ---
 

@@ -22,7 +22,7 @@ That's the only package you need: the attributes (`[Registration]`, `[OptionsBin
 
 ### 📝 CS0436 with several projects
 
-When several of your projects use the generators and reference each other, each project gets its own copy of the attributes. The compiler then reports warning CS0436, which is expected and can be suppressed:
+Versions after 0.1.67 generate the attributes as `internal` types that other projects don't see, so projects that use the generators can reference each other without warning CS0436. With 0.1.67 or earlier, each project gets a public copy of the attributes and a project that references another one reports CS0436, which is expected and can be suppressed:
 
 ```xml
 <PropertyGroup>

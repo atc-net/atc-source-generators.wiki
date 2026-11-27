@@ -50,10 +50,10 @@ warning CS0436: The type 'RegistrationAttribute' in '...' conflicts with the imp
 ```
 
 ### 📝 Explanation
-This is **expected and by design**. All generators emit fallback attribute definitions in `PostInitialization` to ensure attributes are available early in the compilation pipeline. This happens even when projects reference `Atc.SourceGenerators.Annotations`.
+Versions after 0.1.67 generate the attributes as `internal` types that other projects don't see, so projects that use the generators can reference each other without warning CS0436. With 0.1.67 or earlier, each project gets a public copy of the attributes and a project that references another one reports CS0436.
 
 ### ✅ Solution
-Suppress the warning in your project file:
+Update to a version after 0.1.67. With 0.1.67 or earlier, suppress the warning in your project file:
 ```xml
 <PropertyGroup>
   <NoWarn>$(NoWarn);CS0436</NoWarn>
@@ -239,7 +239,7 @@ dotnet build -p:EmitCompilerGeneratedFiles=true
 
 | Warning | Reason | Suppress With |
 |---------|--------|---------------|
-| `CS0436` | Fallback attribute type conflicts | `<NoWarn>$(NoWarn);CS0436</NoWarn>` |
+| `CS0436` | Fallback attribute type conflicts (0.1.67 and earlier) | `<NoWarn>$(NoWarn);CS0436</NoWarn>` |
 | `SA0001` | StyleCop with generated code | `<NoWarn>$(NoWarn);SA0001</NoWarn>` |
 | `CS1591` | Missing XML comments on generated types | `<NoWarn>$(NoWarn);CS1591</NoWarn>` |
 | `IDE0005` | Unnecessary usings from generated code | `<NoWarn>$(NoWarn);IDE0005</NoWarn>` |

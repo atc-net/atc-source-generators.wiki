@@ -284,9 +284,9 @@ public enum Status { Active, Inactive }
 
 ## General Best Practices
 
-### ✅ DO: Suppress CS0436 warnings
+### ✅ DO: Suppress CS0436 warnings (0.1.67 and earlier)
 
-All generators emit fallback attributes. This is by design and produces expected CS0436 warnings:
+Versions after 0.1.67 generate the attributes as `internal` types that other projects don't see, so projects that use the generators can reference each other without warning CS0436. With 0.1.67 or earlier, each project gets a public copy of the attributes and a project that references another one reports CS0436, which is expected and can be suppressed:
 
 ```xml
 <PropertyGroup>
