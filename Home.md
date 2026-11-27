@@ -15,6 +15,8 @@ A collection of Roslyn C# source generators for .NET that eliminate boilerplate 
 | **🗺️ Object Mapping** | 🔁 Bidirectional | Forward + reverse mappings from a single `[MapTo]` attribute |
 | | 🪆 Nested & Chains | Automatic nested object mapping and multi-layer chains |
 | | 📊 Projections | IQueryable projections for EF Core server-side optimization |
+| **🔧 Configuration Mapping** | 📦 Third-party types | Map types you can't annotate with `[MappingConfiguration]`, `[MapTypes]` or `AddMappings()` |
+| | 🧭 Nested paths | `[MapConfigProperty("Customer.Address.City", "City")]` reads nested members null-safely |
 | **🔄 Enum Mapping** | 🔀 Special Cases | None ↔ Unknown ↔ Default auto-detected |
 | | 🔤 Case-Insensitive | Matches regardless of casing differences |
 | **📋 Annotations** | 🔍 Zero Reflection | Compile-time access to DataAnnotation metadata |

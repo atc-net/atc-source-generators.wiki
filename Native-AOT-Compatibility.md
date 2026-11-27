@@ -1,6 +1,8 @@
 # 🚀 Native AOT Compatibility
 
-Atc Source Generators are **fully compatible with .NET Native AOT** (Ahead-of-Time compilation). Every generator in this project produces code that is 100% AOT-safe — no reflection, no dynamic dispatch, no runtime surprises. 🎉
+The **ObjectMapping, MappingConfiguration, EnumMapping, AnnotationConstants and DependencyRegistration** generators produce plain, statically typed code that works with .NET Native AOT (Ahead-of-Time compilation) and trimming. 🎉
+
+The **OptionsBinding** generator is the exception: its output calls Microsoft's reflection-based configuration binder, and `ValidateDataAnnotations()` when enabled, so AOT and trimming analysis report warnings for it. The Options Binding section below shows the alternatives.
 
 ---
 
@@ -72,8 +74,8 @@ services.AddHostedService<MaintenanceService>();
 
 🎯 **Key AOT wins:**
 - No `Assembly.GetTypes()` or `Type.GetInterfaces()` at runtime
-- No `Activator.CreateInstance()` — all types are statically known
-- Keyed services, decorators, and factory methods all use concrete types
+- Keyed services and factory methods use concrete types
+- ⚠️ Decorators are created with `ActivatorUtilities.CreateInstance<TDecorator>(provider, inner)`, which resolves the decorator's constructor at runtime; keep decorator types from being trimmed (for example with `[DynamicallyAccessedMembers]` or by referencing their constructor)
 - Transitive registration is resolved at compile time, not runtime
 
 ---
@@ -157,25 +159,39 @@ public static PetStatusDto MapToPetStatusDto(this PetStatusEntity source)
 
 ---
 
-### ⚙️ Options Binding Generator — AOT Safe ✅
+### ⚙️ Options Binding Generator — ⚠️ Uses reflection
 
-The generator produces standard Microsoft.Extensions configuration binding calls:
+The generator produces standard Microsoft.Extensions options registrations:
 
 ```csharp
-// ✅ AOT-safe — uses Microsoft's built-in AOT-compatible binding
 services.AddOptions<DatabaseOptions>()
-    .Bind(configuration.GetSection("Database"))
-    .ValidateDataAnnotations()
+    .Bind(configuration.GetSection("Database"))   // ⚠️ reflection-based configuration binder
+    .ValidateDataAnnotations()                    // ⚠️ reflection-based DataAnnotations validation
     .ValidateOnStart();
 ```
 
-🎯 **Key AOT wins:**
-- Uses Microsoft's AOT-compatible configuration binder (available since .NET 8)
-- No custom reflection-based binding logic
-- Validation uses compile-time generated validators
-- Early access `GetOrAdd` methods return concrete typed instances
+⚠️ **Why this isn't AOT-safe:**
+- `Bind()` is Microsoft's reflection-based configuration binder. The configuration binding source generator (`EnableConfigurationBindingGenerator`) only intercepts `Bind()` calls in **your** source files. Source generators can't see each other's output, so it never intercepts the calls that Atc generates.
+- `ValidateDataAnnotations()` validates with reflection.
 
-> 💡 **Tip:** Ensure you're using .NET 8+ with the `Microsoft.Extensions.Configuration.Binder` source generator enabled for full AOT support in configuration binding.
+✅ **Alternatives for AOT:**
+- **Validation:** let Microsoft's options validation source generator implement the validator, and register it with `Validator` instead of `ValidateDataAnnotations`:
+
+  ```csharp
+  [OptionsValidator]
+  public partial class DatabaseOptionsValidator : IValidateOptions<DatabaseOptions>
+  {
+  }
+
+  [OptionsBinding("Database", Validator = typeof(DatabaseOptionsValidator), ValidateOnStart = true)]
+  public partial class DatabaseOptions
+  {
+      [Required]
+      public string ConnectionString { get; set; } = string.Empty;
+  }
+  ```
+
+- **Binding:** for options that must bind without reflection, write the `services.AddOptions<T>().Bind(section)` call in your own code and enable `EnableConfigurationBindingGenerator`, so Microsoft's generator intercepts it.
 
 ---
 
@@ -259,9 +275,9 @@ var dto = myEntity.MapToMyDto();
 var enumValue = mySourceEnum.MapToTargetEnum();
 ```
 
-### 3️⃣ Use the Configuration Binder Source Generator
+### 3️⃣ Bind AOT-critical options in your own code
 
-For .NET 8+, enable the AOT-compatible configuration binder:
+The configuration binder source generator makes `Bind()` calls AOT-safe, but only the calls in your own source files:
 
 ```xml
 <PropertyGroup>
@@ -269,7 +285,7 @@ For .NET 8+, enable the AOT-compatible configuration binder:
 </PropertyGroup>
 ```
 
-This ensures `Bind()` calls in the Options Binding generator output are AOT-safe. 🔗
+It doesn't intercept the `Bind()` calls that the Options Binding generator emits (generators can't see each other's output). For options that must bind without reflection in a Native AOT app, register them by hand with `services.AddOptions<T>().Bind(...)`. 🔗
 
 ### 4️⃣ Prefer Concrete Types Over Interfaces in DTOs
 
@@ -328,11 +344,11 @@ public enum Status { Active, Inactive, Deleted }
 
 | Generator | AOT Safe | Technique | Reflection Used |
 |---|---|---|---|
-| 💉 DependencyRegistration | ✅ Yes | Direct `services.Add*<T>()` calls | ❌ None |
-| ⚙️ OptionsBinding | ✅ Yes | Standard `Bind()` + validation | ❌ None |
+| 💉 DependencyRegistration | ✅ Yes | Direct `services.Add*<T>()` calls | ⚠️ Decorators only (`ActivatorUtilities.CreateInstance`) |
+| ⚙️ OptionsBinding | ⚠️ No | Standard `Bind()` + validation | ⚠️ Configuration binder and `ValidateDataAnnotations()` |
 | 🗺️ ObjectMapping | ✅ Yes | Property assignments + `UnsafeAccessor` | ❌ None |
 | 🔧 ConfigurationMapping | ✅ Yes | Property assignments + switch expressions | ❌ None |
 | 🔄 EnumMapping | ✅ Yes | Switch expressions | ❌ None |
 | 📋 AnnotationConstants | ✅ Yes | `const` / `static readonly` fields | ❌ None |
 
-**Bottom line:** Every single generator produces code that is fully compatible with Native AOT. No reflection, no dynamic dispatch, no runtime code generation. Just clean, efficient, statically-typed C# code. 💪🎉
+**Bottom line:** The mapping, enum mapping, annotation constants and DI registration generators produce plain, statically typed C# code that works with Native AOT and trimming (decorators aside). Options binding uses Microsoft's reflection-based binder and validation; use `[OptionsValidator]` and bind AOT-critical options in your own code. 💪

@@ -6,35 +6,23 @@ This guide covers installation, package options, and build requirements for Atc 
 
 All generators are distributed in a single NuGet package. Install once to use all features.
 
-**✅ Required:**
-
 ```bash
 dotnet add package Atc.SourceGenerators
-```
-
-**💡 Optional (recommended for better IntelliSense):**
-
-```bash
-dotnet add package Atc.SourceGenerators.Annotations
 ```
 
 Or in your `.csproj`:
 
 ```xml
 <ItemGroup>
-  <!-- Required: Source generator -->
   <PackageReference Include="Atc.SourceGenerators" Version="1.0.0" />
-
-  <!-- Optional: Attribute definitions with XML documentation -->
-  <PackageReference Include="Atc.SourceGenerators.Annotations" Version="1.0.0" />
 </ItemGroup>
 ```
 
-### 📝 About the Annotations Package
+That's the only package you need: the attributes (`[Registration]`, `[OptionsBinding]`, `[MapTo]`, `[MappingConfiguration]`, …) are generated into your project by the package itself.
 
-The generator emits fallback attributes automatically, so the Annotations package is **optional**. However, it provides better XML documentation and IntelliSense.
+### 📝 CS0436 with several projects
 
-⚠️ If you include it, suppress the expected CS0436 warning:
+When several of your projects use the generators and reference each other, each project gets its own copy of the attributes. The compiler then reports warning CS0436, which is expected and can be suppressed:
 
 ```xml
 <PropertyGroup>

@@ -86,11 +86,7 @@ Or in your `.csproj`:
 
 ```xml
 <ItemGroup>
-  <!-- Required: Source generator -->
   <PackageReference Include="Atc.SourceGenerators" Version="1.0.0" />
-
-  <!-- Optional: Better IntelliSense for attributes -->
-  <PackageReference Include="Atc.SourceGenerators.Annotations" Version="1.0.0" />
 </ItemGroup>
 ```
 

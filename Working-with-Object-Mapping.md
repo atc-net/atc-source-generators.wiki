@@ -187,7 +187,6 @@ UserApp.sln
 
   <ItemGroup>
     <PackageReference Include="Atc.SourceGenerators" Version="1.0.0" />
-    <PackageReference Include="Atc.SourceGenerators.Annotations" Version="1.0.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -208,7 +207,6 @@ UserApp.sln
 
   <ItemGroup>
     <PackageReference Include="Atc.SourceGenerators" Version="1.0.0" />
-    <PackageReference Include="Atc.SourceGenerators.Annotations" Version="1.0.0" />
   </ItemGroup>
 </Project>
 ```
@@ -744,15 +742,11 @@ Or in your `.csproj`:
 
 ```xml
 <ItemGroup>
-  <!-- Required: Source generator -->
   <PackageReference Include="Atc.SourceGenerators" Version="1.0.0" />
-
-  <!-- Optional: Attribute definitions with XML documentation -->
-  <PackageReference Include="Atc.SourceGenerators.Annotations" Version="1.0.0" />
 </ItemGroup>
 ```
 
-**Note:** The generator emits fallback attributes automatically, so the Annotations package is optional. However, it provides better XML documentation and IntelliSense. If you include it, suppress the expected CS0436 warning: `<NoWarn>$(NoWarn);CS0436</NoWarn>`
+**Note:** The attributes are generated into your project by the package; there is no separate attributes package. When several of your projects use the generators and reference each other, suppress the expected CS0436 warning: `<NoWarn>$(NoWarn);CS0436</NoWarn>`
 
 ---
 

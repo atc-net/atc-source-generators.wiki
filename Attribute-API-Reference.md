@@ -1,8 +1,8 @@
 # Attribute API Reference
 
-This page documents all public attributes, enums, and configuration types provided by `Atc.SourceGenerators.Annotations`. These are the compile-time annotations that drive the source generators.
+This page documents all public attributes, enums, and configuration types that drive the generators. These are the compile-time annotations that drive the source generators.
 
-**Package:** `Atc.SourceGenerators.Annotations`
+**Package:** `Atc.SourceGenerators`. The attributes are generated into your project by the package; there is no separate attributes package.
 
 ---
 
@@ -95,7 +95,7 @@ See [[Working with Dependency Registration]] for full documentation.
 
 ### RegistrationFilterAttribute
 
-Excludes types from automatic registration during assembly scanning. This attribute is defined as a fallback attribute inside the generator (not in the Annotations package) and is applied at the assembly level.
+Excludes types from automatic registration during assembly scanning. This attribute is defined as a fallback attribute inside the generator and is applied at the assembly level.
 
 | | |
 |---|---|
