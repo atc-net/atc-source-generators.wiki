@@ -48,6 +48,7 @@ This page is a comprehensive reference for all diagnostic rules emitted by the *
 | 🗺️ [**ATCMAP014**](#atcmap014) | ℹ️ Info | ObjectMapping | Target property is not mapped |
 | 🗺️ [**ATCMAP015**](#atcmap015) | 🔴 Error | ObjectMapping | Nested property type has no mapping |
 | 🗺️ [**ATCMAP016**](#atcmap016) | 🟡 Warning | ObjectMapping | DeepClone copies a property by reference |
+| 🗺️ [**ATCMAP017**](#atcmap017) | 🔴 Error | ObjectMapping | MapProperty source path can't be mapped |
 | 🔄 [**ATCENUM001**](#atcenum001) | 🔴 Error | EnumMapping | Target type must be an enum |
 | 🔄 [**ATCENUM002**](#atcenum002) | 🟡 Warning | EnumMapping | Unmapped enum value |
 | 🔄 [**ATCENUM004**](#atcenum004) | 🟡 Warning | EnumMapping | Partial enum match |
@@ -1051,6 +1052,20 @@ With `DeepClone = true`, same-type properties are copied: collections and dictio
 [MapTo(typeof(Customer))] // ✅ lets DeepClone clone Customer
 public partial class Customer { public string Name { get; set; } = string.Empty; }
 ```
+
+---
+
+### ATCMAP017
+
+🔴 **MapProperty source path can't be mapped**
+
+**Severity:** Error
+**Message:** `[MapProperty("{0}", "{1}")] on '{2}' can't be mapped: {3}`
+
+**Description:** *(versions after 0.1.67)*
+A class-level `[MapProperty("Customer.Address.City", "City")]` names a source path that isn't a property path of the class, or whose last property can't be converted to the target property type.
+
+**✅ Fix:** Correct the path (each segment is a property, matched case-insensitively), or map it to a target property of a compatible type.
 
 ---
 

@@ -302,8 +302,8 @@ Specifies a custom target property name for mapping when property names differ b
 | | |
 |---|---|
 | **Namespace** | `Atc.SourceGenerators.Annotations` |
-| **Target** | `Property` |
-| **AllowMultiple** | `false` |
+| **Target** | `Property` (after 0.1.67 also `Class`) |
+| **AllowMultiple** | `false` (after 0.1.67: `true`) |
 | **Inherited** | `false` |
 
 #### Constructor Parameters
@@ -311,6 +311,8 @@ Specifies a custom target property name for mapping when property names differ b
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `targetPropertyName` | `string` | *(required)* | The name of the target property to map to. Can use `nameof()` for type safety. |
+
+*After 0.1.67*, on the `[MapTo]` class: `[MapProperty(string sourcePath, string targetPropertyName)]` maps a nested source path (e.g. `"Customer.Address.City"`) null-safely to a target property.
 
 #### Named Properties
 

@@ -3581,6 +3581,44 @@ public partial class LegacyEntity
 
 ---
 
+## 🧭 Nested Source Paths, Conversion Methods and Numeric Casts
+
+*Versions after 0.1.67.*
+
+**Nested source paths:** `[MapProperty("source path", "target")]` on the `[MapTo]` class reads a nested member null-safely, also for constructor parameters:
+
+```csharp
+[MapTo(typeof(OrderDto))]
+[MapProperty("Customer.Name", "CustomerName")]
+[MapProperty("Customer.Address.City", "City")]
+public partial class Order
+{
+    public Customer? Customer { get; set; }
+}
+
+// Generated:
+// CustomerName = source.Customer?.Name!,
+// City = source.Customer?.Address?.City!
+```
+
+An unknown or non-convertible path is reported with [ATCMAP017](Diagnostics-Reference#atcmap017). Path mappings are left out of `GenerateProjection` (expression trees can't use `?.`).
+
+**Conversion methods:** a static, `internal` or `public` method with one parameter on the `[MapTo]` class is used for every property pair with exactly those types, also for constructor parameters and the bidirectional reverse, before the built-in conversions:
+
+```csharp
+[MapTo(typeof(InvoiceDto))]
+public partial class Invoice
+{
+    public decimal Amount { get; set; }
+
+    internal static Money ToMoney(decimal amount) => new(amount); // Amount = Invoice.ToMoney(source.Amount)
+}
+```
+
+**Numeric casts:** properties of different numeric types are cast (`Count = (short)source.Count`).
+
+---
+
 ## 🧬 Deep Cloning
 
 *Versions after 0.1.67.* By default, a property of the same type on both sides is assigned, so source and target share the same collection or object. With `DeepClone = true` such properties are copied:
