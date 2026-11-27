@@ -45,6 +45,7 @@ This page is a comprehensive reference for all diagnostic rules emitted by the *
 | 🗺️ [**ATCMAP012**](#atcmap012) | 🔴 Error | ObjectMapping | Duplicate mapping method |
 | 🗺️ [**ATCMAP013**](#atcmap013) | 🔴 Error | ObjectMapping | Mapping hook method cannot be called |
 | 🗺️ [**ATCMAP014**](#atcmap014) | ℹ️ Info | ObjectMapping | Target property is not mapped |
+| 🗺️ [**ATCMAP015**](#atcmap015) | 🔴 Error | ObjectMapping | Nested property type has no mapping |
 | 🔄 [**ATCENUM001**](#atcenum001) | 🔴 Error | EnumMapping | Target type must be an enum |
 | 🔄 [**ATCENUM002**](#atcenum002) | 🟡 Warning | EnumMapping | Unmapped enum value |
 | 🔄 [**ATCENUM004**](#atcenum004) | 🟡 Warning | EnumMapping | Partial enum match |
@@ -972,6 +973,46 @@ dotnet_diagnostic.ATCMAP014.severity = error
 `required` target properties are reported as `ATCMAP004` instead.
 
 **✅ Fix:** Add the property to the source, map it from another name with `[MapProperty]`, or exclude it with `[MapIgnore]` on the target property.
+
+---
+
+### ATCMAP015
+
+🔴 **Nested property type has no mapping**
+
+**Severity:** Error
+**Message:** `Property '{0}' is not mapped: there is no mapping from '{1}' to '{2}'. Add [MapTo(typeof({2}))] to '{1}', or declare a '{3}' extension method.`
+
+**Description:**
+A property of a custom type (class, record or struct) maps to a property of another custom type, but there is no mapping between the two types. The generated code would call `MapTo{Target}()`, which doesn't exist, so the property is skipped. A constructor parameter for it gets `default`. 🧩
+
+The bidirectional reverse mapping is checked too: `[MapTo(typeof(CustomerDto), Bidirectional = true)]` also needs a mapping from `AddressDto` back to `Address`.
+
+**❌ Incorrect:**
+```csharp
+public class Address { public string City { get; set; } = string.Empty; } // 💥 no mapping to AddressDto
+
+[MapTo(typeof(CustomerDto))]
+public partial class Customer
+{
+    public Address? Address { get; set; }
+}
+
+public class CustomerDto
+{
+    public AddressDto? Address { get; set; }
+}
+```
+
+**✅ Fix:** Map the nested type too:
+```csharp
+[MapTo(typeof(AddressDto))] // ✅
+public partial class Address { public string City { get; set; } = string.Empty; }
+```
+
+A hand-written extension method `AddressDto MapToAddressDto(this Address source)` works as well, and so does a mapper from a referenced assembly.
+
+> ℹ️ When the project has configuration mappings (`[MappingConfiguration]`, `[MapTypes]`, `AddMappings()` or `MappingBuilder.Configure()`), this diagnostic isn't reported, because the `[MapTo]` generator can't see the mappers they generate. A missing mapper then shows up as compiler error CS1061 instead.
 
 ---
 
