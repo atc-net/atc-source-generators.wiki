@@ -1,6 +1,6 @@
 # Attribute API Reference
 
-This page documents all public attributes, enums, and configuration types that drive the generators. These are the compile-time annotations that drive the source generators.
+This page documents all public attributes, enums, and configuration types: the compile-time annotations that drive the source generators.
 
 **Package:** `Atc.SourceGenerators`. The attributes are generated into your project by the package; there is no separate attributes package.
 
