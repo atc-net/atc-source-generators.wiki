@@ -18,6 +18,7 @@ This page is a comprehensive reference for all diagnostic rules emitted by the *
 | 💉 [**ATCDIR008**](#atcdir008) | 🔴 Error | DependencyInjection | Instance member must be static |
 | 💉 [**ATCDIR009**](#atcdir009) | 🔴 Error | DependencyInjection | Instance and Factory are mutually exclusive |
 | 💉 [**ATCDIR010**](#atcdir010) | 🔴 Error | DependencyInjection | Instance registration requires Singleton lifetime |
+| 💉 [**ATCDIR011**](#atcdir011) | 🔴 Error | DependencyInjection | Replace cannot be combined with this option |
 | ⚙️ [**ATCOPT001**](#atcopt001) | 🔴 Error | OptionsBinding | Options class must be partial |
 | ⚙️ [**ATCOPT002**](#atcopt002) | 🔴 Error | OptionsBinding | Section name cannot be null or empty |
 | ⚙️ [**ATCOPT003**](#atcopt003) | 🔴 Error | OptionsBinding | Const section name cannot be null or empty |
@@ -46,6 +47,7 @@ This page is a comprehensive reference for all diagnostic rules emitted by the *
 | 🗺️ [**ATCMAP013**](#atcmap013) | 🔴 Error | ObjectMapping | Mapping hook method cannot be called |
 | 🗺️ [**ATCMAP014**](#atcmap014) | ℹ️ Info | ObjectMapping | Target property is not mapped |
 | 🗺️ [**ATCMAP015**](#atcmap015) | 🔴 Error | ObjectMapping | Nested property type has no mapping |
+| 🗺️ [**ATCMAP016**](#atcmap016) | 🟡 Warning | ObjectMapping | DeepClone copies a property by reference |
 | 🔄 [**ATCENUM001**](#atcenum001) | 🔴 Error | EnumMapping | Target type must be an enum |
 | 🔄 [**ATCENUM002**](#atcenum002) | 🟡 Warning | EnumMapping | Unmapped enum value |
 | 🔄 [**ATCENUM004**](#atcenum004) | 🟡 Warning | EnumMapping | Partial enum match |
@@ -358,6 +360,24 @@ public class AppConfig
     public static readonly AppConfig Default = new();
 }
 ```
+
+---
+
+### ATCDIR011
+
+🔴 **Replace cannot be combined with this option**
+
+**Severity:** Error
+**Message:** `Replace cannot be combined with {0} on '{1}': Replace swaps the existing registration of the service type for this one`
+
+**Description:** *(versions after 0.1.67)*
+`Replace = true` generates `services.Replace(ServiceDescriptor...)`, which removes the first registration of the service type and adds this one. That can't be combined with:
+- `TryAdd` (keep the existing registration),
+- `Key` (`Replace` matches by service type only),
+- `Decorator`,
+- a hosted service.
+
+**✅ Fix:** Remove one of the two options.
 
 ---
 
@@ -1013,6 +1033,24 @@ public partial class Address { public string City { get; set; } = string.Empty; 
 A hand-written extension method `AddressDto MapToAddressDto(this Address source)` works as well, and so does a mapper from a referenced assembly.
 
 > ℹ️ When the project has configuration mappings (`[MappingConfiguration]`, `[MapTypes]`, `AddMappings()` or `MappingBuilder.Configure()`), this diagnostic isn't reported, because the `[MapTo]` generator can't see the mappers they generate. A missing mapper then shows up as compiler error CS1061 instead.
+
+---
+
+### ATCMAP016
+
+🟡 **DeepClone copies a property by reference**
+
+**Severity:** Warning
+**Message:** `DeepClone copies property '{0}' by reference: '{1}' has no [MapTo(typeof({1}))] to clone it with`
+
+**Description:** *(versions after 0.1.67)*
+With `DeepClone = true`, same-type properties are copied: collections and dictionaries get new instances, and nested types, elements and values are cloned with their self-mapping (`[MapTo(typeof(T))]` on `T`). This class has no self-mapping, so the property still shares the same instance. 🔗
+
+**✅ Fix:** Add a self-mapping to the type, or accept sharing it (for immutable types):
+```csharp
+[MapTo(typeof(Customer))] // ✅ lets DeepClone clone Customer
+public partial class Customer { public string Name { get; set; } = string.Empty; }
+```
 
 ---
 

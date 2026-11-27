@@ -2598,6 +2598,22 @@ Console.WriteLine($"EmailService registered: {emailService != null}"); // False
 
 ---
 
+## 🔁 Replace Registration
+
+*Versions after 0.1.67.* `Replace = true` replaces an existing registration of the service type, for example to override a default that a library registered:
+
+```csharp
+[Registration(Lifetime.Scoped, As = typeof(ICache), Replace = true)]
+public class RedisCache : ICache { }
+
+// Generated:
+services.Replace(ServiceDescriptor.Scoped<ICache, RedisCache>());
+```
+
+Factories, instances, open generics and `AsSelf` get the matching `ServiceDescriptor`. Register the replacement after the registration it replaces. `Replace` matches by service type only, so it can't be combined with `TryAdd`, `Key`, `Decorator` or a hosted service ([ATCDIR011](Diagnostics-Reference#atcdir011)).
+
+---
+
 ## 🎨 Decorator Pattern
 
 The decorator pattern allows you to wrap existing services with additional functionality (logging, caching, validation, etc.) without modifying the original implementation. This is perfect for implementing cross-cutting concerns in a clean, maintainable way.

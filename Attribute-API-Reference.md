@@ -57,6 +57,7 @@ Marks a class for automatic registration in the dependency injection container.
 | `As` | `Type?` | `null` | The service type to register against (typically an interface or abstract class). If not specified, the service is registered as its concrete type. |
 | `AsSelf` | `bool` | `false` | When `true` and `As` is specified, registers the service both as the interface and as its concrete type. |
 | `Decorator` | `bool` | `false` | When `true`, this service wraps the previous registration of the same interface. The decorator's constructor must accept the decorated interface as the first parameter. |
+| `Replace` | `bool` | `false` | *(after 0.1.67)* Replaces an existing registration of the service type (`services.Replace`), e.g. to override a library default. Not with `TryAdd`, `Key`, `Decorator` or hosted services (ATCDIR011). |
 | `Instance` | `string?` | `null` | Name of a static field, property, or parameterless method that provides a pre-created instance. Requires `Singleton` lifetime. Mutually exclusive with `Factory`. |
 | `Condition` | `string?` | `null` | Configuration key path that determines whether this service should be registered. The service is registered only if the configuration value evaluates to `true`. Prefix with `!` to negate. |
 
@@ -259,6 +260,7 @@ Marks a class or enum for automatic mapping code generation. Generates extension
 | `UpdateTarget` | `bool` | `false` | Generate an additional method overload that updates an existing target instance instead of creating a new one. Generates both `MapToX()` and `MapToX(target)`. |
 | `GenerateProjection` | `bool` | `false` | Generate an `Expression<Func<TSource, TTarget>>` projection method for use with `IQueryable` (EF Core). Limitations: no hooks, no factory, no nested object mappings. |
 | `IncludePrivateMembers` | `bool` | `false` | Include private and internal members in the mapping using `UnsafeAccessor` (.NET 8+). Fully AOT compatible. |
+| `DeepClone` | `bool` | `false` | *(after 0.1.67)* Copies same-type properties instead of sharing them: new collections and dictionaries, nested types/elements/values cloned with their self-mapping. `[MapTo(typeof(Order), DeepClone = true)]` on `Order` gives a deep copy (no reference cycles). |
 | `PropertyNameStrategy` | `PropertyNameStrategy` | `PascalCase` | Naming strategy for property name conversion (PascalCase, camelCase, snake_case, kebab-case). Explicit `[MapProperty]` mappings always take precedence. |
 
 #### Usage Example

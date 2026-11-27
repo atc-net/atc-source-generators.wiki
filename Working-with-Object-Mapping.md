@@ -3581,6 +3581,37 @@ public partial class LegacyEntity
 
 ---
 
+## 🧬 Deep Cloning
+
+*Versions after 0.1.67.* By default, a property of the same type on both sides is assigned, so source and target share the same collection or object. With `DeepClone = true` such properties are copied:
+
+- collections, arrays and dictionaries get new instances;
+- nested types, elements and values with a self-mapping (`[MapTo(typeof(T))]` on `T`) are cloned through it;
+- strings and value types are assigned as before.
+
+A self-mapping with `DeepClone` gives a deep copy:
+
+```csharp
+[MapTo(typeof(OrderLine))]
+public partial class OrderLine { public int Quantity { get; set; } }
+
+[MapTo(typeof(Order), DeepClone = true)]
+public partial class Order
+{
+    public List<OrderLine> Lines { get; set; } = [];
+    public List<string> Tags { get; set; } = [];
+}
+
+// Generated:
+// Lines = source.Lines?.Select(x => x.MapToOrderLine()).ToList()!,
+// Tags = source.Tags?.ToList()!
+var copy = order.MapToOrder();
+```
+
+Trees (a `Node` with `List<Node> Children`) clone recursively; reference cycles are not supported. A class without a self-mapping can only be shared and is reported with [ATCMAP016](Diagnostics-Reference#atcmap016).
+
+---
+
 ## ⚙️ MapToAttribute Parameters
 
 The `MapToAttribute` accepts the following parameters:
