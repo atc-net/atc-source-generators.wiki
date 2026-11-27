@@ -5,7 +5,7 @@ Automatically generate type-safe enum-to-enum mapping code using attributes. The
 **Key Benefits:**
 
 - 🎯 **Zero runtime cost** - Pure switch expressions generated at compile time
-- 🧠 **Intelligent matching** - Automatic special case detection (None → Unknown, Active → Enabled, etc.)
+- 🧠 **Intelligent matching** - Automatic special case detection for the "zero/empty" states (None ↔ Unknown ↔ Default)
 - 🔄 **Bidirectional support** - Generate forward and reverse mappings with one attribute
 - 🛡️ **Type-safe** - Compile-time diagnostics for unmapped values
 - ⚡ **Native AOT ready** - No reflection, fully trimming-safe
@@ -424,7 +424,7 @@ The matching priority is:
 1. **Exact match** (case-sensitive)
 2. **Case-insensitive match**
 3. **Underscore-normalized match** (remove underscores, compare case-insensitively)
-4. **Special case mappings** (None ↔ Unknown, Active ↔ Enabled, etc.)
+4. **Special case mappings** (None ↔ Unknown ↔ Default)
 
 ### 🏛️ Multi-Layer Architecture
 
