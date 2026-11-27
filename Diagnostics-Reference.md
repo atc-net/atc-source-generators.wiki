@@ -1,6 +1,6 @@
 # 🔍 Diagnostics Reference
 
-This page is a comprehensive reference for all diagnostic rules emitted by the **Atc.SourceGenerators** package. Each diagnostic helps you catch configuration errors, misuse, or potential issues **at compile time** rather than at runtime. 🎯
+This page is a comprehensive reference for all diagnostic rules emitted by the **Atc.SourceGenerators** package. Each diagnostic links here from the IDE (its help link points to `#<id>`, for example [#atcmap014](#atcmap014)). Each diagnostic helps you catch configuration errors, misuse, or potential issues **at compile time** rather than at runtime. 🎯
 
 ---
 
@@ -8,63 +8,63 @@ This page is a comprehensive reference for all diagnostic rules emitted by the *
 
 | ID | Severity | Category | Title |
 |---|---|---|---|
-| 💉 **ATCDIR001** | 🔴 Error | DependencyInjection | Service 'As' type must be an interface or abstract class |
-| 💉 **ATCDIR002** | 🔴 Error | DependencyInjection | Class does not implement specified interface |
-| 💉 **ATCDIR003** | 🟡 Warning | DependencyInjection | Duplicate registration with different lifetimes |
-| 💉 **ATCDIR004** | 🔴 Error | DependencyInjection | Hosted services must use Singleton lifetime |
-| 💉 **ATCDIR005** | 🔴 Error | DependencyInjection | Factory method not found |
-| 💉 **ATCDIR006** | 🔴 Error | DependencyInjection | Factory method has invalid signature |
-| 💉 **ATCDIR007** | 🔴 Error | DependencyInjection | Instance member not found |
-| 💉 **ATCDIR008** | 🔴 Error | DependencyInjection | Instance member must be static |
-| 💉 **ATCDIR009** | 🔴 Error | DependencyInjection | Instance and Factory are mutually exclusive |
-| 💉 **ATCDIR010** | 🔴 Error | DependencyInjection | Instance registration requires Singleton lifetime |
-| ⚙️ **ATCOPT001** | 🔴 Error | OptionsBinding | Options class must be partial |
-| ⚙️ **ATCOPT002** | 🔴 Error | OptionsBinding | Section name cannot be null or empty |
-| ⚙️ **ATCOPT003** | 🔴 Error | OptionsBinding | Const section name cannot be null or empty |
-| ⚙️ **ATCOPT004** | 🔴 Error | OptionsBinding | OnChange requires Monitor lifetime |
-| ⚙️ **ATCOPT005** | 🔴 Error | OptionsBinding | OnChange not supported with named options |
-| ⚙️ **ATCOPT006** | 🔴 Error | OptionsBinding | OnChange callback method not found |
-| ⚙️ **ATCOPT007** | 🔴 Error | OptionsBinding | OnChange callback has invalid signature |
-| ⚙️ **ATCOPT008** | 🔴 Error | OptionsBinding | PostConfigure not supported with named options |
-| ⚙️ **ATCOPT009** | 🔴 Error | OptionsBinding | PostConfigure callback method not found |
-| ⚙️ **ATCOPT010** | 🔴 Error | OptionsBinding | PostConfigure callback has invalid signature |
-| ⚙️ **ATCOPT011** | 🔴 Error | OptionsBinding | ConfigureAll requires multiple named options |
-| ⚙️ **ATCOPT012** | 🔴 Error | OptionsBinding | ConfigureAll callback method not found |
-| ⚙️ **ATCOPT013** | 🔴 Error | OptionsBinding | ConfigureAll callback has invalid signature |
-| ⚙️ **ATCOPT014** | 🔴 Error | OptionsBinding | ChildSections cannot be used with Name |
-| ⚙️ **ATCOPT015** | 🔴 Error | OptionsBinding | ChildSections requires at least 2 items |
-| ⚙️ **ATCOPT016** | 🔴 Error | OptionsBinding | ChildSections items cannot be null or empty |
-| ⚙️ **ATCOPT017** | 🔴 Error | OptionsBinding | Early access not supported with named options |
-| ⚙️ **ATCOPT018** | ℹ️ Info | OptionsBinding | Early access uses Singleton lifetime |
-| 🗺️ **ATCMAP001** | 🔴 Error | ObjectMapping | Mapping class must be partial |
-| 🗺️ **ATCMAP002** | 🔴 Error | ObjectMapping | Target type must be a class or struct |
-| 🗺️ **ATCMAP003** | 🔴 Error | ObjectMapping | MapProperty target property not found |
-| 🗺️ **ATCMAP004** | 🟡 Warning | ObjectMapping | Required property on target has no mapping |
-| 🗺️ **ATCMAP005** | 🟡 Warning | ObjectMapping | Duplicate attribute and configuration mapping |
-| 🗺️ **ATCMAP006** | 🟡 Warning | ObjectMapping | Duplicate configuration mapping |
-| 🗺️ **ATCMAP007** | 🔴 Error | ObjectMapping | Config source type not found |
-| 🗺️ **ATCMAP008** | 🔴 Error | ObjectMapping | Config target type not found |
-| 🗺️ **ATCMAP009** | 🔴 Error | ObjectMapping | No accessible constructor on target |
-| 🗺️ **ATCMAP010** | 🔴 Error | ObjectMapping | Config target type must be a class or struct |
-| 🔄 **ATCENUM001** | 🔴 Error | EnumMapping | Target type must be an enum |
-| 🔄 **ATCENUM002** | 🟡 Warning | EnumMapping | Unmapped enum value |
-| 🔄 **ATCENUM003** | 🟡 Warning | EnumMapping | Attribute overrides auto-detected enum mapping |
-| 🔄 **ATCENUM004** | 🟡 Warning | EnumMapping | Auto-detected enum partial match |
-| 🔄 **ATCENUM005** | 🟡 Warning | EnumMapping | Auto-detected enum no match (cast fallback) |
-| 🔧 **ATCMCF001** | 🔴 Error | MappingConfiguration | Configuration class must be static |
-| 🔧 **ATCMCF002** | 🔴 Error | MappingConfiguration | Configuration class must be partial |
-| 🔧 **ATCMCF003** | 🔴 Error | MappingConfiguration | Method must be partial |
-| 🔧 **ATCMCF004** | 🔴 Error | MappingConfiguration | Method must be an extension method |
-| 🔧 **ATCMCF005** | 🟡 Warning | MappingConfiguration | Ignored property not found on source |
-| 🔧 **ATCMCF006** | 🔴 Error | MappingConfiguration | Renamed source property not found |
-| 🔧 **ATCMCF007** | 🔴 Error | MappingConfiguration | Renamed target property not found |
-| 🔧 **ATCMCF008** | ℹ️ Info | MappingConfiguration | Empty configuration class |
-| 🔧 **ATCMCF009** | 🔴 Error | MappingConfiguration | Method has too many parameters |
-| 🔧 **ATCMCF010** | 🔴 Error | MappingConfiguration | Method return type invalid |
-| 🔧 **ATCMCF011** | 🔴 Error | MappingConfiguration | Map() requires type arguments |
-| 🔧 **ATCMCF012** | 🔴 Error | MappingConfiguration | Map() argument must be typeof() |
-| 🔧 **ATCMCF013** | 🔴 Error | MappingConfiguration | AddMappings() requires a lambda |
-| 🔧 **ATCMCF014** | 🟡 Warning | MappingConfiguration | Type not resolved (sibling generator) |
+| 💉 [**ATCDIR001**](#atcdir001) | 🔴 Error | DependencyInjection | Service 'As' type must be an interface or abstract class |
+| 💉 [**ATCDIR002**](#atcdir002) | 🔴 Error | DependencyInjection | Class does not implement specified interface or inherit from abstract class |
+| 💉 [**ATCDIR003**](#atcdir003) | 🟡 Warning | DependencyInjection | Duplicate service registration with different lifetime |
+| 💉 [**ATCDIR004**](#atcdir004) | 🔴 Error | DependencyInjection | Hosted services must use Singleton lifetime |
+| 💉 [**ATCDIR005**](#atcdir005) | 🔴 Error | DependencyInjection | Factory method not found |
+| 💉 [**ATCDIR006**](#atcdir006) | 🔴 Error | DependencyInjection | Factory method has invalid signature |
+| 💉 [**ATCDIR007**](#atcdir007) | 🔴 Error | DependencyInjection | Instance member not found |
+| 💉 [**ATCDIR008**](#atcdir008) | 🔴 Error | DependencyInjection | Instance member must be static |
+| 💉 [**ATCDIR009**](#atcdir009) | 🔴 Error | DependencyInjection | Instance and Factory are mutually exclusive |
+| 💉 [**ATCDIR010**](#atcdir010) | 🔴 Error | DependencyInjection | Instance registration requires Singleton lifetime |
+| ⚙️ [**ATCOPT001**](#atcopt001) | 🔴 Error | OptionsBinding | Options class must be partial |
+| ⚙️ [**ATCOPT002**](#atcopt002) | 🔴 Error | OptionsBinding | Section name cannot be null or empty |
+| ⚙️ [**ATCOPT003**](#atcopt003) | 🔴 Error | OptionsBinding | Const section name cannot be null or empty |
+| ⚙️ [**ATCOPT004**](#atcopt004) | 🔴 Error | OptionsBinding | OnChange callback requires Monitor lifetime |
+| ⚙️ [**ATCOPT005**](#atcopt005) | 🔴 Error | OptionsBinding | OnChange callback not supported with named options |
+| ⚙️ [**ATCOPT006**](#atcopt006) | 🔴 Error | OptionsBinding | OnChange callback method not found |
+| ⚙️ [**ATCOPT007**](#atcopt007) | 🔴 Error | OptionsBinding | OnChange callback method has invalid signature |
+| ⚙️ [**ATCOPT008**](#atcopt008) | 🔴 Error | OptionsBinding | PostConfigure callback not supported with named options |
+| ⚙️ [**ATCOPT009**](#atcopt009) | 🔴 Error | OptionsBinding | PostConfigure callback method not found |
+| ⚙️ [**ATCOPT010**](#atcopt010) | 🔴 Error | OptionsBinding | PostConfigure callback method has invalid signature |
+| ⚙️ [**ATCOPT011**](#atcopt011) | 🔴 Error | OptionsBinding | ConfigureAll requires multiple named options |
+| ⚙️ [**ATCOPT012**](#atcopt012) | 🔴 Error | OptionsBinding | ConfigureAll callback method not found |
+| ⚙️ [**ATCOPT013**](#atcopt013) | 🔴 Error | OptionsBinding | ConfigureAll callback method has invalid signature |
+| ⚙️ [**ATCOPT014**](#atcopt014) | 🔴 Error | OptionsBinding | ChildSections cannot be used with Name property |
+| ⚙️ [**ATCOPT015**](#atcopt015) | 🔴 Error | OptionsBinding | ChildSections requires at least 2 items |
+| ⚙️ [**ATCOPT016**](#atcopt016) | 🔴 Error | OptionsBinding | ChildSections items cannot be null or empty |
+| 🗺️ [**ATCMAP001**](#atcmap001) | 🔴 Error | ObjectMapping | Mapping class must be partial |
+| 🗺️ [**ATCMAP002**](#atcmap002) | 🔴 Error | ObjectMapping | Target type must be a class or struct |
+| 🗺️ [**ATCMAP003**](#atcmap003) | 🔴 Error | ObjectMapping | MapProperty target property not found |
+| 🗺️ [**ATCMAP004**](#atcmap004) | 🟡 Warning | ObjectMapping | Required property on target type has no mapping |
+| 🗺️ [**ATCMAP005**](#atcmap005) | 🟡 Warning | ObjectMapping | Duplicate attribute and configuration mapping |
+| 🗺️ [**ATCMAP006**](#atcmap006) | 🟡 Warning | ObjectMapping | Duplicate configuration mapping |
+| 🗺️ [**ATCMAP010**](#atcmap010) | 🔴 Error | ObjectMapping | Target type must be a class or struct |
+| 🗺️ [**ATCMAP011**](#atcmap011) | 🟡 Warning | ObjectMapping | Collection element type has no mapping method |
+| 🗺️ [**ATCMAP012**](#atcmap012) | 🔴 Error | ObjectMapping | Duplicate mapping method |
+| 🗺️ [**ATCMAP013**](#atcmap013) | 🔴 Error | ObjectMapping | Mapping hook method cannot be called |
+| 🗺️ [**ATCMAP014**](#atcmap014) | ℹ️ Info | ObjectMapping | Target property is not mapped |
+| 🔄 [**ATCENUM001**](#atcenum001) | 🔴 Error | EnumMapping | Target type must be an enum |
+| 🔄 [**ATCENUM002**](#atcenum002) | 🟡 Warning | EnumMapping | Unmapped enum value |
+| 🔄 [**ATCENUM004**](#atcenum004) | 🟡 Warning | EnumMapping | Partial enum match |
+| 🔄 [**ATCENUM005**](#atcenum005) | 🟡 Warning | EnumMapping | No enum match |
+| 🔄 [**ATCENUM006**](#atcenum006) | 🟡 Warning | EnumMapping | Flag enum mapping warning |
+| 🔧 [**ATCMCF001**](#atcmcf001) | 🔴 Error | MappingConfiguration | Configuration class must be static |
+| 🔧 [**ATCMCF002**](#atcmcf002) | 🔴 Error | MappingConfiguration | Configuration class must be partial |
+| 🔧 [**ATCMCF004**](#atcmcf004) | 🔴 Error | MappingConfiguration | Method must be extension method |
+| 🔧 [**ATCMCF005**](#atcmcf005) | 🟡 Warning | MappingConfiguration | Ignored property not found |
+| 🔧 [**ATCMCF006**](#atcmcf006) | 🔴 Error | MappingConfiguration | Renamed source property not found |
+| 🔧 [**ATCMCF007**](#atcmcf007) | 🔴 Error | MappingConfiguration | Renamed target property not found |
+| 🔧 [**ATCMCF008**](#atcmcf008) | ℹ️ Info | MappingConfiguration | Empty configuration class |
+| 🔧 [**ATCMCF009**](#atcmcf009) | 🔴 Error | MappingConfiguration | Mapping method must have exactly one parameter |
+| 🔧 [**ATCMCF010**](#atcmcf010) | 🔴 Error | MappingConfiguration | Return type invalid |
+| 🔧 [**ATCMCF011**](#atcmcf011) | 🔴 Error | MappingConfiguration | Map() requires type arguments |
+| 🔧 [**ATCMCF012**](#atcmcf012) | 🔴 Error | MappingConfiguration | Map() argument must be a typeof() expression |
+| 🔧 [**ATCMCF013**](#atcmcf013) | 🔴 Error | MappingConfiguration | Lambda required |
+| 🔧 [**ATCMCF014**](#atcmcf014) | 🟡 Warning | MappingConfiguration | Type not resolved |
+| 🔧 [**ATCMCF015**](#atcmcf015) | 🟡 Warning | MappingConfiguration | Property types are not compatible |
+| 🔧 [**ATCMCF016**](#atcmcf016) | ℹ️ Info | MappingConfiguration | Target property is not mapped |
 
 ---
 
@@ -74,9 +74,11 @@ These diagnostics are emitted by the **DependencyRegistrationGenerator** when pr
 
 ---
 
-### 🔴 ATCDIR001 — Service 'As' type must be an interface or abstract class
+### ATCDIR001
 
-**Severity:** Error
+🔴 **Service 'As' type must be an interface or abstract class**
+
+**Severity:** Error  
 **Message:** `The type '{0}' specified in As parameter must be an interface or abstract class, but is a {1}`
 
 **Description:**
@@ -100,9 +102,11 @@ public class ServerAuthStateProvider : AuthenticationStateProvider { }
 
 ---
 
-### 🔴 ATCDIR002 — Class does not implement specified interface
+### ATCDIR002
 
-**Severity:** Error
+🔴 **Class does not implement specified interface or inherit from abstract class**
+
+**Severity:** Error  
 **Message:** `Class '{0}' does not implement interface or inherit from abstract class '{1}' specified in As parameter`
 
 **Description:**
@@ -122,9 +126,11 @@ public class OrderService : IOrderService { } // ✅ Implements the interface
 
 ---
 
-### 🟡 ATCDIR003 — Duplicate registration with different lifetimes
+### ATCDIR003
 
-**Severity:** Warning
+🟡 **Duplicate service registration with different lifetime**
+
+**Severity:** Warning  
 **Message:** `Service '{0}' is registered multiple times with different lifetimes ({1} and {2})`
 
 **Description:**
@@ -151,9 +157,11 @@ public class RedisCacheService : ICacheService { }
 
 ---
 
-### 🔴 ATCDIR004 — Hosted services must use Singleton lifetime
+### ATCDIR004
 
-**Severity:** Error
+🔴 **Hosted services must use Singleton lifetime**
+
+**Severity:** Error  
 **Message:** `Hosted service '{0}' must use Singleton lifetime (or default [Registration]), but is registered with {1} lifetime`
 
 **Description:**
@@ -177,9 +185,11 @@ public class CleanupService : BackgroundService { }
 
 ---
 
-### 🔴 ATCDIR005 — Factory method not found
+### ATCDIR005
 
-**Severity:** Error
+🔴 **Factory method not found**
+
+**Severity:** Error  
 **Message:** `Factory method '{0}' not found in class '{1}'. Factory method must be static and return the service type.`
 
 **Description:**
@@ -203,9 +213,11 @@ public class EmailService : IEmailService
 
 ---
 
-### 🔴 ATCDIR006 — Factory method has invalid signature
+### ATCDIR006
 
-**Severity:** Error
+🔴 **Factory method has invalid signature**
+
+**Severity:** Error  
 **Message:** `Factory method '{0}' must be static, accept IServiceProvider as parameter, and return '{1}'`
 
 **Description:**
@@ -232,9 +244,11 @@ public class EmailService : IEmailService
 
 ---
 
-### 🔴 ATCDIR007 — Instance member not found
+### ATCDIR007
 
-**Severity:** Error
+🔴 **Instance member not found**
+
+**Severity:** Error  
 **Message:** `Instance member '{0}' not found in class '{1}'. The member must be a static field, property, or parameterless method.`
 
 **Description:**
@@ -251,9 +265,11 @@ public class AppConfig : IAppConfig
 
 ---
 
-### 🔴 ATCDIR008 — Instance member must be static
+### ATCDIR008
 
-**Severity:** Error
+🔴 **Instance member must be static**
+
+**Severity:** Error  
 **Message:** `Instance member '{0}' must be static`
 
 **Description:**
@@ -279,9 +295,11 @@ public class AppConfig
 
 ---
 
-### 🔴 ATCDIR009 — Instance and Factory are mutually exclusive
+### ATCDIR009
 
-**Severity:** Error
+🔴 **Instance and Factory are mutually exclusive**
+
+**Severity:** Error  
 **Message:** `Cannot use both Instance and Factory parameters on the same service. Use either Instance for pre-created instances or Factory for custom creation logic.`
 
 **Description:**
@@ -312,9 +330,11 @@ public class AppConfig
 
 ---
 
-### 🔴 ATCDIR010 — Instance registration requires Singleton lifetime
+### ATCDIR010
 
-**Severity:** Error
+🔴 **Instance registration requires Singleton lifetime**
+
+**Severity:** Error  
 **Message:** `Instance registration can only be used with Singleton lifetime. Current lifetime is '{0}'.`
 
 **Description:**
@@ -346,9 +366,11 @@ These diagnostics are emitted by the **OptionsBindingGenerator** when processing
 
 ---
 
-### 🔴 ATCOPT001 — Options class must be partial
+### ATCOPT001
 
-**Severity:** Error
+🔴 **Options class must be partial**
+
+**Severity:** Error  
 **Message:** `Options class '{0}' must be declared as partial to enable source generation`
 
 **Description:**
@@ -368,9 +390,11 @@ public partial class DatabaseOptions { } // ✅
 
 ---
 
-### 🔴 ATCOPT002 — Section name cannot be null or empty
+### ATCOPT002
 
-**Severity:** Error
+🔴 **Section name cannot be null or empty**
+
+**Severity:** Error  
 **Message:** `Section name for options class '{0}' cannot be null or empty`
 
 **Description:**
@@ -390,9 +414,11 @@ public partial class DatabaseOptions { }
 
 ---
 
-### 🔴 ATCOPT003 — Const section name cannot be null or empty
+### ATCOPT003
 
-**Severity:** Error
+🔴 **Const section name cannot be null or empty**
+
+**Severity:** Error  
 **Message:** `Options class '{0}' has const field '{1}' but its value is null or empty`
 
 **Description:**
@@ -418,9 +444,11 @@ public partial class DatabaseOptions
 
 ---
 
-### 🔴 ATCOPT004 — OnChange requires Monitor lifetime
+### ATCOPT004
 
-**Severity:** Error
+🔴 **OnChange callback requires Monitor lifetime**
+
+**Severity:** Error  
 **Message:** `OnChange callback '{0}' can only be used when Lifetime = OptionsLifetime.Monitor`
 
 **Description:**
@@ -443,9 +471,11 @@ public partial class FeaturesOptions
 
 ---
 
-### 🔴 ATCOPT005 — OnChange not supported with named options
+### ATCOPT005
 
-**Severity:** Error
+🔴 **OnChange callback not supported with named options**
+
+**Severity:** Error  
 **Message:** `OnChange callback '{0}' cannot be used with named options (Name = '{1}')`
 
 **Description:**
@@ -455,9 +485,11 @@ OnChange callbacks are not compatible with named options (`Name` parameter). Use
 
 ---
 
-### 🔴 ATCOPT006 — OnChange callback method not found
+### ATCOPT006
 
-**Severity:** Error
+🔴 **OnChange callback method not found**
+
+**Severity:** Error  
 **Message:** `OnChange callback method '{0}' not found in class '{1}'`
 
 **Description:**
@@ -477,13 +509,15 @@ public partial class FeaturesOptions
 
 ---
 
-### 🔴 ATCOPT007 — OnChange callback has invalid signature
+### ATCOPT007
 
-**Severity:** Error
-**Message:** `OnChange callback method '{0}' must have signature: static void {0}({1} options, string? name)`
+🔴 **OnChange callback method has invalid signature**
+
+**Severity:** Error  
+**Message:** `OnChange callback method '{0}' must be internal or public with signature: static void {0}({1} options, string? name)`
 
 **Description:**
-The OnChange callback must be a static method with two parameters: the options type and a nullable string (the options name). ✍️
+The OnChange callback must be a `static` method that is `internal` or `public`, because the generated registration code calls it from another class. A `private` method is reported here too. ✍️
 
 **❌ Incorrect:**
 ```csharp
@@ -497,9 +531,11 @@ internal static void OnChanged(FeaturesOptions options, string? name) { } // ✅
 
 ---
 
-### 🔴 ATCOPT008 — PostConfigure not supported with named options
+### ATCOPT008
 
-**Severity:** Error
+🔴 **PostConfigure callback not supported with named options**
+
+**Severity:** Error  
 **Message:** `PostConfigure callback '{0}' cannot be used with named options (Name = '{1}')`
 
 **Description:**
@@ -509,9 +545,11 @@ internal static void OnChanged(FeaturesOptions options, string? name) { } // ✅
 
 ---
 
-### 🔴 ATCOPT009 — PostConfigure callback method not found
+### ATCOPT009
 
-**Severity:** Error
+🔴 **PostConfigure callback method not found**
+
+**Severity:** Error  
 **Message:** `PostConfigure callback method '{0}' not found in class '{1}'`
 
 **Description:**
@@ -534,13 +572,15 @@ public partial class StorageOptions
 
 ---
 
-### 🔴 ATCOPT010 — PostConfigure callback has invalid signature
+### ATCOPT010
 
-**Severity:** Error
-**Message:** `PostConfigure callback method '{0}' must have signature: static void {0}({1} options)`
+🔴 **PostConfigure callback method has invalid signature**
+
+**Severity:** Error  
+**Message:** `PostConfigure callback method '{0}' must be internal or public with signature: static void {0}({1} options)`
 
 **Description:**
-The PostConfigure callback must be a static method accepting a single parameter of the options type. ✍️
+The PostConfigure callback must be a `static` method that is `internal` or `public`, because the generated registration code calls it from another class. A `private` method is reported here too. ✍️
 
 **❌ Incorrect:**
 ```csharp
@@ -554,9 +594,11 @@ private static void NormalizePaths(StorageOptions options) { } // ✅
 
 ---
 
-### 🔴 ATCOPT011 — ConfigureAll requires multiple named options
+### ATCOPT011
 
-**Severity:** Error
+🔴 **ConfigureAll requires multiple named options**
+
+**Severity:** Error  
 **Message:** `ConfigureAll callback '{0}' can only be used when the class has multiple named instances (Name property specified)`
 
 **Description:**
@@ -579,9 +621,11 @@ public partial class EmailOptions
 
 ---
 
-### 🔴 ATCOPT012 — ConfigureAll callback method not found
+### ATCOPT012
 
-**Severity:** Error
+🔴 **ConfigureAll callback method not found**
+
+**Severity:** Error  
 **Message:** `ConfigureAll callback method '{0}' not found in class '{1}'`
 
 **Description:**
@@ -591,13 +635,15 @@ The method name specified in `ConfigureAll` does not exist in the class. 🔎
 
 ---
 
-### 🔴 ATCOPT013 — ConfigureAll callback has invalid signature
+### ATCOPT013
 
-**Severity:** Error
-**Message:** `ConfigureAll callback method '{0}' must have signature: static void {0}({1} options)`
+🔴 **ConfigureAll callback method has invalid signature**
+
+**Severity:** Error  
+**Message:** `ConfigureAll callback method '{0}' must be internal or public with signature: static void {0}({1} options)`
 
 **Description:**
-The ConfigureAll callback must be a static method accepting a single parameter of the options type. ✍️
+The ConfigureAll callback must be a `static` method that is `internal` or `public`, because the generated registration code calls it from another class. A `private` method is reported here too. ✍️
 
 **✅ Fix:**
 ```csharp
@@ -610,9 +656,11 @@ internal static void SetDefaults(EmailOptions options) // ✅
 
 ---
 
-### 🔴 ATCOPT014 — ChildSections cannot be used with Name
+### ATCOPT014
 
-**Severity:** Error
+🔴 **ChildSections cannot be used with Name property**
+
+**Severity:** Error  
 **Message:** `ChildSections cannot be used with Name property. Use either ChildSections or Name, not both.`
 
 **Description:**
@@ -639,9 +687,11 @@ public partial class EmailOptions { }
 
 ---
 
-### 🔴 ATCOPT015 — ChildSections requires at least 2 items
+### ATCOPT015
 
-**Severity:** Error
+🔴 **ChildSections requires at least 2 items**
+
+**Severity:** Error  
 **Message:** `ChildSections requires at least 2 items. Found {0} item(s).`
 
 **Description:**
@@ -659,9 +709,11 @@ public partial class EmailOptions { }
 
 ---
 
-### 🔴 ATCOPT016 — ChildSections items cannot be null or empty
+### ATCOPT016
 
-**Severity:** Error
+🔴 **ChildSections items cannot be null or empty**
+
+**Severity:** Error  
 **Message:** `ChildSections array contains null or empty value at index {0}`
 
 **Description:**
@@ -679,37 +731,17 @@ All items in the `ChildSections` array must be non-null, non-empty strings. 📛
 
 ---
 
-### 🔴 ATCOPT017 — Early access not supported with named options
-
-**Severity:** Error
-**Message:** Early access (`Get`/`GetOrAdd` methods) is not supported for options classes that use named instances.
-
-**Description:**
-The early access pattern (`GetOrAddXxxOptions`) cannot be used with named options because it binds a single section. Named options have multiple sections. 🏷️
-
-**✅ Fix:** Use standard `IOptionsSnapshot<T>.Get(name)` for named options access.
-
----
-
-### ℹ️ ATCOPT018 — Early access uses Singleton lifetime
-
-**Severity:** Info
-**Message:** Informational diagnostic indicating that early access methods (`Get`/`GetOrAdd`) always produce Singleton-scoped instances.
-
-**Description:**
-This is informational only. When using `GetOrAdd` during service registration, the returned options instance is always a Singleton regardless of the configured lifetime. This is expected because options are read at startup. 💡
-
----
-
 ## 🗺️ Object Mapping Diagnostics (`ATCMAP`)
 
 These diagnostics are emitted by the **ObjectMappingGenerator** and **MappingConfigurationGenerator** when processing `[MapTo]` and configuration-based mappings.
 
 ---
 
-### 🔴 ATCMAP001 — Mapping class must be partial
+### ATCMAP001
 
-**Severity:** Error
+🔴 **Mapping class must be partial**
+
+**Severity:** Error  
 **Message:** `Class '{0}' must be declared as partial to enable mapping generation`
 
 **Description:**
@@ -729,9 +761,11 @@ public partial class User { } // ✅
 
 ---
 
-### 🔴 ATCMAP002 — Target type must be a class or struct
+### ATCMAP002
 
-**Severity:** Error
+🔴 **Target type must be a class or struct**
+
+**Severity:** Error  
 **Message:** `Target type '{0}' must be a class or struct, but is a {1}`
 
 **Description:**
@@ -751,9 +785,11 @@ public partial class User { }
 
 ---
 
-### 🔴 ATCMAP003 — MapProperty target property not found
+### ATCMAP003
 
-**Severity:** Error
+🔴 **MapProperty target property not found**
+
+**Severity:** Error  
 **Message:** `Property '{0}' with [MapProperty("{1}")] specifies target property '{1}' which does not exist on target type '{2}'`
 
 **Description:**
@@ -781,9 +817,11 @@ public partial class User
 
 ---
 
-### 🟡 ATCMAP004 — Required property on target has no mapping
+### ATCMAP004
 
-**Severity:** Warning
+🟡 **Required property on target type has no mapping**
+
+**Severity:** Warning  
 **Message:** `Required property '{0}' on target type '{1}' has no mapping from source type '{2}'`
 
 **Description:**
@@ -793,9 +831,11 @@ A `required` property on the target type has no corresponding property on the so
 
 ---
 
-### 🟡 ATCMAP005 — Duplicate attribute and configuration mapping
+### ATCMAP005
 
-**Severity:** Warning
+🟡 **Duplicate attribute and configuration mapping**
+
+**Severity:** Warning  
 **Message:** `Type '{0}' has both [MapTo(typeof({1}))] attribute and configuration-based mapping. Attribute takes precedence.`
 
 **Description:**
@@ -805,9 +845,11 @@ The same type pair has both an attribute-based `[MapTo]` mapping and a configura
 
 ---
 
-### 🟡 ATCMAP006 — Duplicate configuration mapping
+### ATCMAP006
 
-**Severity:** Warning
+🟡 **Duplicate configuration mapping**
+
+**Severity:** Warning  
 **Message:** `Type pair '{0}' -> '{1}' is configured multiple times. First configuration is used.`
 
 **Description:**
@@ -817,36 +859,11 @@ The same source-to-target type pair appears in multiple configuration mapping me
 
 ---
 
-### 🔴 ATCMAP007 — Config source type not found
+### ATCMAP010
 
-**Severity:** Error
-**Message:** Configuration references a source type that cannot be resolved in the compilation.
+🔴 **Target type must be a class or struct**
 
-**✅ Fix:** Ensure the source type is accessible and the correct assembly reference is added.
-
----
-
-### 🔴 ATCMAP008 — Config target type not found
-
-**Severity:** Error
-**Message:** Configuration references a target type that cannot be resolved in the compilation.
-
-**✅ Fix:** Ensure the target type is accessible and the correct assembly reference is added.
-
----
-
-### 🔴 ATCMAP009 — No accessible constructor on target
-
-**Severity:** Error
-**Message:** The target type has no accessible constructor suitable for mapping.
-
-**✅ Fix:** Add a public parameterless constructor or a constructor whose parameters match the source properties.
-
----
-
-### 🔴 ATCMAP010 — Config target type must be a class or struct
-
-**Severity:** Error
+**Severity:** Error  
 **Message:** `Configuration target type '{0}' must be a class or struct`
 
 **Description:**
@@ -856,15 +873,119 @@ Assembly-level `[MapTypes]` target type must be a class, record, or struct. 🎯
 
 ---
 
+### ATCMAP011
+
+🟡 **Collection element type has no mapping method**
+
+**Severity:** Warning  
+**Message:** `Property '{0}' contains elements of type '{1}' (collection items or dictionary values) but that type has no [MapTo] attribute targeting '{2}'. The property will be skipped.`
+
+**Description:**
+A collection or dictionary property is skipped because its element (or dictionary value) type has no mapping to the target element type. 📦
+
+**❌ Incorrect:**
+```csharp
+public class OrderLine { public int Quantity { get; set; } } // 💥 no [MapTo]
+
+[MapTo(typeof(OrderDto))]
+public partial class Order
+{
+    public List<OrderLine> Lines { get; set; } = [];
+}
+
+public class OrderDto
+{
+    public List<OrderLineDto> Lines { get; set; } = [];
+}
+```
+
+**✅ Fix:**
+```csharp
+[MapTo(typeof(OrderLineDto))] // ✅ the element type has a mapping
+public partial class OrderLine { public int Quantity { get; set; } }
+```
+
+---
+
+### ATCMAP012
+
+🔴 **Duplicate mapping method**
+
+**Severity:** Error  
+**Message:** `Mapping '{0}' to '{1}' would generate a second '{2}' method for '{0}'. Target types must have different names; this mapping is skipped.`
+
+**Description:**
+Mapping methods are named after the target type (`MapTo{TargetName}`). Two `[MapTo]` attributes on the same source type whose targets have the same name, but live in different namespaces, would generate two methods with the same signature. The second mapping is skipped. 👯
+
+**❌ Incorrect:**
+```csharp
+[MapTo(typeof(Api.V1.UserDto))]
+[MapTo(typeof(Api.V2.UserDto))] // 💥 both generate MapToUserDto(this User)
+public partial class User { }
+```
+
+**✅ Fix:** Give the target types different names (for example `UserDtoV1` and `UserDtoV2`).
+
+---
+
+### ATCMAP013
+
+🔴 **Mapping hook method cannot be called**
+
+**Severity:** Error  
+**Message:** `{0} method '{1}' must be a static, internal or public method on '{2}'. The hook is skipped.`
+
+**Description:**
+The method named by `BeforeMap`, `AfterMap` or `Factory` is missing, isn't `static`, or is `private`. The generated mapping calls it from the `Atc.Mapping` extension class, so it must be `static` and `internal` or `public`. The hook is skipped. 🪝
+
+**❌ Incorrect:**
+```csharp
+[MapTo(typeof(UserDto), AfterMap = nameof(AfterMapToUserDto))]
+public partial class User
+{
+    private static void AfterMapToUserDto(User source, UserDto target) { } // 💥 private
+}
+```
+
+**✅ Fix:**
+```csharp
+internal static void AfterMapToUserDto(User source, UserDto target) { } // ✅
+```
+
+---
+
+### ATCMAP014
+
+ℹ️ **Target property is not mapped**
+
+**Severity:** Info  
+**Message:** `Target property '{0}' of '{1}' is not mapped from '{2}' and keeps its default value`
+
+**Description:**
+A settable property on the target type has no source property, so it keeps its default value. This is **Info** by default. Raise it to an error for strict mapping, so a new target property can't be forgotten. 🔎
+
+```ini
+[*.cs]
+dotnet_diagnostic.ATCMAP014.severity = error
+```
+
+`required` target properties are reported as `ATCMAP004` instead.
+
+**✅ Fix:** Add the property to the source, map it from another name with `[MapProperty]`, or exclude it with `[MapIgnore]` on the target property.
+
+---
+
 ## 🔄 Enum Mapping Diagnostics (`ATCENUM`)
 
 These diagnostics are emitted by the **EnumMappingGenerator** and the auto-detection logic in **MappingConfigurationGenerator**.
 
 ---
 
-### 🔴 ATCENUM001 — Target type must be an enum
+### ATCENUM001
 
-**Severity:** Error
+🔴 **Target type must be an enum**
+
+**Severity:** Error  
 **Message:** `Target type '{0}' must be an enum type for enum mapping`
 
 **Description:**
@@ -886,9 +1007,11 @@ public enum StatusDto { Active, Inactive }
 
 ---
 
-### 🟡 ATCENUM002 — Unmapped enum value
+### ATCENUM002
 
-**Severity:** Warning
+🟡 **Unmapped enum value**
+
+**Severity:** Warning  
 **Message:** `Enum value '{0}.{1}' has no matching value in target enum '{2}'`
 
 **Description:**
@@ -907,21 +1030,11 @@ A source enum value has no corresponding value in the target enum (by name or sp
 
 ---
 
-### 🟡 ATCENUM003 — Attribute overrides auto-detected enum mapping
+### ATCENUM004
 
-**Severity:** Warning
-**Message:** An enum has an explicit `[MapTo]` attribute which overrides an auto-detected mapping from the configuration-based generator.
+🟡 **Partial enum match**
 
-**Description:**
-When both attribute-based and auto-detected enum mappings exist for the same pair, the attribute-based `[MapTo]` takes precedence. This is informational. 🏆
-
-**✅ Fix:** If intentional, this warning can be safely ignored. Otherwise, remove the `[MapTo]` from the enum to let auto-detection handle it.
-
----
-
-### 🟡 ATCENUM004 — Auto-detected enum partial match
-
-**Severity:** Warning
+**Severity:** Warning  
 **Message:** `Auto-detected enum mapping '{0}' -> '{1}': {2} of {3} values unmatched: {4}`
 
 **Description:**
@@ -935,9 +1048,11 @@ public enum SourcePriority { Low, Medium, High, Critical }
 
 ---
 
-### 🟡 ATCENUM005 — Auto-detected enum no match (cast fallback)
+### ATCENUM005
 
-**Severity:** Warning
+🟡 **No enum match**
+
+**Severity:** Warning  
 **Message:** `Enum types '{0}' and '{1}' have no matching values; falling back to cast`
 
 **Description:**
@@ -947,15 +1062,31 @@ The generator found properties with different enum types but zero values could b
 
 ---
 
+### ATCENUM006
+
+🟡 **Flag enum mapping warning**
+
+**Severity:** Warning  
+**Message:** `Enum '{0}' has the [Flags] attribute and generated switch-based mapping may produce incorrect results for combined flag values`
+
+**Description:**
+The enum has the `[Flags]` attribute. The generated mapping is a `switch` expression over single values, so a combined value such as `Read | Write` doesn't match any case and throws `ArgumentOutOfRangeException`. 🚩
+
+**✅ Fix:** Map flag enums by hand (for example with a bitwise loop over the values), or only map enums that never hold combined values.
+
+---
+
 ## 🔧 Mapping Configuration Diagnostics (`ATCMCF`)
 
 These diagnostics are emitted by the **MappingConfigurationGenerator** when processing `[MappingConfiguration]` classes and `[MapTypes]` assembly attributes.
 
 ---
 
-### 🔴 ATCMCF001 — Configuration class must be static
+### ATCMCF001
 
-**Severity:** Error
+🔴 **Configuration class must be static**
+
+**Severity:** Error  
 **Message:** `Mapping configuration class '{0}' must be declared as static`
 
 **Description:**
@@ -975,9 +1106,11 @@ public static partial class ExternalMappings { } // ✅
 
 ---
 
-### 🔴 ATCMCF002 — Configuration class must be partial
+### ATCMCF002
 
-**Severity:** Error
+🔴 **Configuration class must be partial**
+
+**Severity:** Error  
 **Message:** `Mapping configuration class '{0}' must be declared as partial`
 
 **Description:**
@@ -997,37 +1130,11 @@ public static partial class ExternalMappings { } // ✅
 
 ---
 
-### 🔴 ATCMCF003 — Method must be partial
+### ATCMCF004
 
-**Severity:** Error
-**Message:** Mapping methods inside a `[MappingConfiguration]` class must be declared as `partial`.
+🔴 **Method must be extension method**
 
-**Description:**
-The generator implements the method body, so it must be a `partial` method declaration. 📝
-
-**❌ Incorrect:**
-```csharp
-[MappingConfiguration]
-public static partial class Mappings
-{
-    public static CustomerDto MapToDto(this Contact source) => throw new(); // 💥 Not partial!
-}
-```
-
-**✅ Fix:**
-```csharp
-[MappingConfiguration]
-public static partial class Mappings
-{
-    public static partial CustomerDto MapToDto(this Contact source); // ✅
-}
-```
-
----
-
-### 🔴 ATCMCF004 — Method must be an extension method
-
-**Severity:** Error
+**Severity:** Error  
 **Message:** `Mapping method '{0}' must be an extension method (first parameter must use 'this')`
 
 **Description:**
@@ -1045,9 +1152,11 @@ public static partial CustomerDto MapToDto(this Contact source); // ✅
 
 ---
 
-### 🟡 ATCMCF005 — Ignored property not found on source
+### ATCMCF005
 
-**Severity:** Warning
+🟡 **Ignored property not found**
+
+**Severity:** Warning  
 **Message:** `Ignored property '{0}' not found on source type '{1}'`
 
 **Description:**
@@ -1057,9 +1166,11 @@ A `[MapConfigIgnore("PropertyName")]` references a property that doesn't exist o
 
 ---
 
-### 🔴 ATCMCF006 — Renamed source property not found
+### ATCMCF006
 
-**Severity:** Error
+🔴 **Renamed source property not found**
+
+**Severity:** Error  
 **Message:** `Source property '{0}' specified in MapConfigProperty not found on type '{1}'`
 
 **Description:**
@@ -1073,9 +1184,11 @@ public static partial CustomerDto MapToDto(this Contact source);
 
 ---
 
-### 🔴 ATCMCF007 — Renamed target property not found
+### ATCMCF007
 
-**Severity:** Error
+🔴 **Renamed target property not found**
+
+**Severity:** Error  
 **Message:** `Target property '{0}' specified in MapConfigProperty not found on type '{1}'`
 
 **Description:**
@@ -1085,9 +1198,11 @@ A `[MapConfigProperty("SourceProp", "TargetProp")]` references a target property
 
 ---
 
-### ℹ️ ATCMCF008 — Empty configuration class
+### ATCMCF008
 
-**Severity:** Info
+ℹ️ **Empty configuration class**
+
+**Severity:** Info  
 **Message:** `Mapping configuration class '{0}' has no partial extension methods`
 
 **Description:**
@@ -1104,13 +1219,15 @@ public static partial class ExternalMappings
 
 ---
 
-### 🔴 ATCMCF009 — Method has too many parameters
+### ATCMCF009
 
-**Severity:** Error
-**Message:** Mapping methods must have exactly one parameter (the source type, using `this`).
+🔴 **Mapping method must have exactly one parameter**
+
+**Severity:** Error  
+**Message:** `Mapping method '{0}' must have exactly one parameter (this TSource source)`
 
 **Description:**
-Configuration-based mapping methods can only have a single extension parameter. Additional parameters are not supported. 📏
+A configuration mapping method must have exactly one parameter: the source, as an extension parameter (`this TSource source`). Methods without parameters, or with extra parameters, are not supported. 📏
 
 **❌ Incorrect:**
 ```csharp
@@ -1124,9 +1241,11 @@ public static partial CustomerDto MapToDto(this Contact source); // ✅
 
 ---
 
-### 🔴 ATCMCF010 — Method return type invalid
+### ATCMCF010
 
-**Severity:** Error
+🔴 **Return type invalid**
+
+**Severity:** Error  
 **Message:** `Mapping method '{0}' return type must be a class, record, or struct`
 
 **Description:**
@@ -1144,9 +1263,11 @@ public static partial CustomerDto MapToDto(this Contact source); // ✅
 
 ---
 
-### 🔴 ATCMCF011 — Map() requires type arguments
+### ATCMCF011
 
-**Severity:** Error
+🔴 **Map() requires type arguments**
+
+**Severity:** Error  
 **Message:** `Map() requires exactly two type arguments (source and target type)`
 
 **Description:**
@@ -1159,19 +1280,35 @@ cfg.Map<Contact, CustomerDto>(); // ✅ Two type arguments
 
 ---
 
-### 🔴 ATCMCF012 — Map() argument must be typeof()
+### ATCMCF012
 
-**Severity:** Error
-**Message:** `Map() argument must be a typeof() expression or compile-time constant`
+🔴 **Map() argument must be a typeof() expression**
+
+**Severity:** Error  
+**Message:** `Map() arguments must be typeof() expressions such as Map(typeof(Source), typeof(Target)), or use Map<Source, Target>()`
 
 **Description:**
-Arguments to `Map()` calls must be compile-time constants or `typeof()` expressions so the generator can resolve them at build time. 🔧
+The arguments of `Map()` inside `AddMappings()` or `MappingBuilder.Configure()` must be `typeof()` expressions, so the generator can resolve the types at build time. 🔧
+
+**❌ Incorrect:**
+```csharp
+var sourceType = typeof(Contact);
+map.Map(sourceType, typeof(CustomerDto)); // 💥 a variable
+```
+
+**✅ Fix:**
+```csharp
+map.Map(typeof(Contact), typeof(CustomerDto)); // ✅
+map.Map<Contact, CustomerDto>();               // ✅
+```
 
 ---
 
-### 🔴 ATCMCF013 — AddMappings() requires a lambda
+### ATCMCF013
 
-**Severity:** Error
+🔴 **Lambda required**
+
+**Severity:** Error  
 **Message:** `AddMappings() requires a lambda expression argument`
 
 **Description:**
@@ -1191,9 +1328,11 @@ public static partial class Mappings
 
 ---
 
-### 🟡 ATCMCF014 — Type not resolved (sibling generator)
+### ATCMCF014
 
-**Severity:** Warning
+🟡 **Type not resolved**
+
+**Severity:** Warning  
 **Message:** `Type '{0}' could not be resolved in method '{1}'. If this type is produced by another source generator, note that source generators cannot reference types from sibling generators in the same compilation. Consider moving the type to a referenced project or pre-compiling the other generator's output.`
 
 **Description:**
@@ -1203,6 +1342,51 @@ This can also appear when a type name is misspelled, since both scenarios result
 
 **✅ Fix:**
 Move the other generator's output to a **separate Contracts assembly** so the types are available as compiled references. See the [[Troubleshooting]] page section "Using with Atc.Rest.Api.SourceGenerator" for detailed migration steps, or see [[Integration with Atc.Rest.Api.SourceGenerator]] for a complete setup guide.
+
+---
+
+### ATCMCF015
+
+🟡 **Property types are not compatible**
+
+**Severity:** Warning  
+**Message:** `Property '{0}' is not mapped from '{1}' to '{2}': type '{3}' cannot be converted to '{4}'`
+
+**Description:**
+The source and target both have a property with this name, but the source type can't be converted to the target type (no identical type, implicit conversion, nested mapping, enum mapping, collection mapping or built-in conversion applies). The property is skipped. 🔀
+
+**✅ Fix:** Add a conversion method to the `[MappingConfiguration]` class; a `static` method with one parameter is used for every property pair with exactly those types:
+
+```csharp
+[MappingConfiguration]
+public static partial class Mappings
+{
+    public static partial InvoiceDto MapToInvoiceDto(this Invoice source);
+
+    private static Money ToMoney(decimal amount) => new(amount, "EUR"); // ✅ decimal -> Money
+}
+```
+
+Or ignore the property with `[MapConfigIgnore]`.
+
+---
+
+### ATCMCF016
+
+ℹ️ **Target property is not mapped**
+
+**Severity:** Info  
+**Message:** `Target property '{0}' of '{1}' is not mapped from '{2}' and keeps its default value`
+
+**Description:**
+A settable property on the target type has no source property, so it keeps its default value. This is **Info** by default. Raise it to an error for strict mapping:
+
+```ini
+[*.cs]
+dotnet_diagnostic.ATCMCF016.severity = error
+```
+
+**✅ Fix:** Map it from another source property with `[MapConfigProperty("Source", "Target")]` (dotted paths such as `"Customer.Address.City"` read nested members), or add the property to the source type.
 
 ---
 
@@ -1222,6 +1406,13 @@ public partial class User { }
 ```ini
 [*.cs]
 dotnet_diagnostic.ATCMAP004.severity = none
+```
+
+**Raise a diagnostic to an error** (for example strict mapping, see [ATCMAP014](#atcmap014) and [ATCMCF016](#atcmcf016)):
+```ini
+[*.cs]
+dotnet_diagnostic.ATCMAP014.severity = error
+dotnet_diagnostic.ATCMCF016.severity = error
 ```
 
 **Via project file (NoWarn):**
